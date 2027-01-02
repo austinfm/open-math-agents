@@ -1,0 +1,165 @@
+import OMAReductions.R_oeis_a087942_R1_H2_R1_H3_R1_H2_R1
+import Mathlib
+
+/-!
+For each even m in (300, 600] a small prime a <= m / 2 is listed with m - a prime.
+Writing m = c + c with 151 <= c <= 300, the 150 cases are closed by interval_cases;
+the witness a is checked prime, m - a prime, and a < m / 2 + 1 by kernel computation.
+-/
+
+theorem OMA.solution : OMA.R_oeis_a087942_R1_H2_R1_H3_R1_H2_R1.H1 := by
+  intro m hm1 hm2 hme hm4 hm12
+  obtain ⟨c, rfl⟩ := hme
+  have hc1 : 151 <= c := by omega
+  have hc2 : c <= 300 := by omega
+  interval_cases c
+  · exact ⟨19, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨31, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨19, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨29, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨19, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨19, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨17, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨19, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨31, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨19, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨13, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨17, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨17, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨19, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨47, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨17, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨11, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨3, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨5, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
+  · exact ⟨7, Finset.mem_range.mpr (by norm_num), by norm_num, by norm_num⟩
